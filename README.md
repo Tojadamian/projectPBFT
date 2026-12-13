@@ -40,13 +40,8 @@ projectPBFT/
 │   ├── summary_results.json               # Aggregated statistics & theoretical comparison
 │   ├── results_table.md                   # Short summary results table
 │   └── pbft_comparison_plot.png           # Comparison plot (message overhead & decision latency)
-├── report/
-│   ├── PBFT_Report_Group13.html           # 5-page report HTML source
-│   └── PBFT_Report_Group13.pdf            # 5-page report rendered to PDF
-└── presentation/
-    ├── PBFT_Slides_Group13.html           # Experimental results slides HTML source
-    ├── PBFT_Slides_Group13.pdf            # Experimental results slides rendered to PDF
-    └── Blackboard_and_Defence_Guide.md    # No-slides blackboard script & Q&A prep for Group 13
+└── report/
+    └── PBFT_Report_Group13.pdf            # 5-page report (PDF)
 ```
 
 ---
