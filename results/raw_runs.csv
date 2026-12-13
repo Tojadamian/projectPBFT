@@ -1,0 +1,16 @@
+scenario_id,scenario_label,run_id,seed,replicas_N,max_faults_f,honest_replicas,faulty_backups,decision_time_ms,total_protocol_messages,inter_replica_settled_messages,inter_replica_at_decision_messages,theoretical_total_messages,theoretical_inter_replica_messages,msg_request,msg_preprepare,msg_prepare,msg_commit,msg_reply,honest_decided_count,unique_honest_values,primary_correct,correctness_passed
+baseline,"Baseline (N=4, 0 faults)",1,101,4,1,4,0,15.83,32,27,26,29,24,1,3,9,15,4,4,1,True,True
+baseline,"Baseline (N=4, 0 faults)",2,102,4,1,4,0,16.799,32,27,26,29,24,1,3,9,15,4,4,1,True,True
+baseline,"Baseline (N=4, 0 faults)",3,103,4,1,4,0,15.441,32,27,27,29,24,1,3,9,15,4,4,1,True,True
+baseline,"Baseline (N=4, 0 faults)",4,104,4,1,4,0,16.206,32,27,27,29,24,1,3,9,15,4,4,1,True,True
+baseline,"Baseline (N=4, 0 faults)",5,105,4,1,4,0,16.796,32,27,27,29,24,1,3,9,15,4,4,1,True,True
+scenario_1,"Scenario 1 (N=7, 0 faults)",1,101,7,2,7,0,39.16,140,132,97,92,84,1,6,36,90,7,7,1,True,True
+scenario_1,"Scenario 1 (N=7, 0 faults)",2,102,7,2,7,0,32.094,140,132,82,92,84,1,6,36,90,7,7,1,True,True
+scenario_1,"Scenario 1 (N=7, 0 faults)",3,103,7,2,7,0,38.711,140,132,81,92,84,1,6,36,90,7,7,1,True,True
+scenario_1,"Scenario 1 (N=7, 0 faults)",4,104,7,2,7,0,37.09,140,132,86,92,84,1,6,36,90,7,7,1,True,True
+scenario_1,"Scenario 1 (N=7, 0 faults)",5,105,7,2,7,0,32.478,140,132,74,92,84,1,6,36,90,7,7,1,True,True
+scenario_2,"Scenario 2 (N=7, 1 faulty backup)",1,101,7,2,6,1,33.337,104,96,89,92,84,1,6,36,54,7,6,1,True,True
+scenario_2,"Scenario 2 (N=7, 1 faulty backup)",2,102,7,2,6,1,31.514,104,96,87,92,84,1,6,36,54,7,6,1,True,True
+scenario_2,"Scenario 2 (N=7, 1 faulty backup)",3,103,7,2,6,1,34.049,104,96,85,92,84,1,6,36,54,7,6,1,True,True
+scenario_2,"Scenario 2 (N=7, 1 faulty backup)",4,104,7,2,6,1,31.13,104,96,86,92,84,1,6,36,54,7,6,1,True,True
+scenario_2,"Scenario 2 (N=7, 1 faulty backup)",5,105,7,2,6,1,36.054,104,96,93,92,84,1,6,36,54,7,6,1,True,True

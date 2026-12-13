@@ -1,0 +1,57 @@
+{
+  "assignment": "Assignment 11 — PBFT: Byzantine Fault-Tolerant Agreement",
+  "group": "Group 13: Mounsif Merrouni, Damian Stochla",
+  "reference_implementation": {
+    "repository": "https://github.com/rebvar-ebra/PBFT",
+    "author": "Rebwar Ebrahimi (rebvar-ebra)",
+    "commit": "b60019473f85f610c0af470e6a54e10900418db8",
+    "language": "Python 3 (TCP loopback sockets + Ed25519 signatures via PyNaCl)"
+  },
+  "research_question": "How do replica count and one faulty backup change agreement overhead?",
+  "hypothesis": "Increasing the replica count from N=4 (f=1) to N=7 (f=2) causes protocol message overhead to grow quadratically O(N^2) due to all-to-all Prepare and Commit broadcasts and increases decision latency. Introducing one Byzantine faulty backup at N=7 (1 <= f=2, keeping a correct primary) preserves agreement correctness among all 6 correct replicas while slightly increasing decision latency (as honest backups lose quorum slack and must wait for all remaining honest backups) and altering commit-phase message volume.",
+  "common_parameters": {
+    "runs_per_scenario": 5,
+    "random_seeds": [101, 102, 103, 104, 105],
+    "requests_per_run": 1,
+    "checkpoint_frequency": 100,
+    "view_timeout_seconds": 120,
+    "client_resend_timeout_seconds": 10.0,
+    "post_decision_settle_ms": 200,
+    "host": "127.0.0.1"
+  },
+  "scenarios": [
+    {
+      "id": "baseline",
+      "label": "Baseline (N=4, 0 faults)",
+      "short_label": "Baseline\n(N=4, 0 faults)",
+      "total_replicas": 4,
+      "max_faults_tolerated_f": 1,
+      "honest_nodes": 4,
+      "faulty_nodes": 0,
+      "fault_type": "none",
+      "primary_status": "correct (Node 0, HonestNode)"
+    },
+    {
+      "id": "scenario_1",
+      "label": "Scenario 1 (N=7, 0 faults)",
+      "short_label": "Scenario 1\n(N=7, 0 faults)",
+      "total_replicas": 7,
+      "max_faults_tolerated_f": 2,
+      "honest_nodes": 7,
+      "faulty_nodes": 0,
+      "fault_type": "none",
+      "primary_status": "correct (Node 0, HonestNode)"
+    },
+    {
+      "id": "scenario_2",
+      "label": "Scenario 2 (N=7, 1 faulty backup)",
+      "short_label": "Scenario 2\n(N=7, 1 faulty)",
+      "total_replicas": 7,
+      "max_faults_tolerated_f": 2,
+      "honest_nodes": 6,
+      "faulty_nodes": 1,
+      "fault_type": "FaultyNode (Byzantine backup corrupting Prepare digest with '_bad')",
+      "primary_status": "correct (Node 0, HonestNode; Node 6 is FaultyNode backup)"
+    }
+  ]
+}
